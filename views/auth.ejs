@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quotes API</title>
+</head>
+<body>
+
+  <h1>🔑 API Authentication Example</h1>
+
+  <form method="GET">
+    <button type="submit">Get Quote</button>
+  </form>
+
+  <hr>
+
+  <% if (quote) { %>
+    <h2>"<%= quote %>"</h2>
+    <p>- <%= author %></p>
+  <% } %>
+
+  <% if (error) { %>
+    <h2><%= error %></h2>
+  <% } %>
+
+</body>
+</html>

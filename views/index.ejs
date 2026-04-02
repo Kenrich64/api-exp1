@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secrets App</title>
+</head>
+<body>
+
+  <h1>🕵️ Secrets App</h1>
+
+  <h2>Add Secret</h2>
+  <form action="/add" method="POST">
+    <input type="text" name="secret" required>
+    <button>Add</button>
+  </form>
+
+  <hr>
+
+  <h2>All Secrets</h2>
+
+  <% secrets.forEach(s => { %>
+    <p>
+      <%= s.id %>: <%= s.secret %>
+
+      <!-- DELETE -->
+      <form action="/delete" method="POST" style="display:inline;">
+        <input type="hidden" name="id" value="<%= s.id %>">
+        <button>Delete</button>
+      </form>
+
+      <!-- UPDATE -->
+      <form action="/update" method="POST" style="display:inline;">
+        <input type="hidden" name="id" value="<%= s.id %>">
+        <input type="text" name="secret" placeholder="New secret">
+        <button>Update</button>
+      </form>
+    </p>
+  <% }) %>
+
+</body>
+</html>

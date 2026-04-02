@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Activity Finder</title>
+</head>
+<body>
+
+  <h1>Let's find something for you to do 🎯</h1>
+
+  <form method="POST">
+    <label>Type:</label>
+    <select name="type">
+      <option value="">Random</option>
+      <option value="education">Education</option>
+      <option value="social">Social</option>
+      <option value="recreational">Recreational</option>
+    </select>
+
+    <br><br>
+
+    <label>Participants:</label>
+    <select name="participants">
+      <option value="">Any</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Go</button>
+  </form>
+
+  <hr>
+
+  <% if (data) { %>
+    <h2><%= data.activity %></h2>
+    <p>Type: <%= data.type %></p>
+    <p>Participants: <%= data.participants %></p>
+  <% } %>
+
+  <% if (error) { %>
+    <h2><%= error %></h2>
+  <% } %>
+
+</body>
+</html>
